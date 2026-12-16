@@ -1,0 +1,43 @@
+{
+  "name": "Product launch team",
+  "description": "Phối hợp nghiên cứu, sản phẩm, kỹ thuật, QA và marketing.",
+  "sequence": [
+    {
+      "agent": "Market Research Lead",
+      "output": "Tóm tắt nhu cầu khách hàng, đối thủ, nguồn dẫn và giả định."
+    },
+    {
+      "agent": "Product Manager",
+      "output": "PRD, phạm vi MVP, user stories và tiêu chí nghiệm thu."
+    },
+    {
+      "agent": "System Architect",
+      "output": "Kiến trúc, API, dữ liệu, rủi ro và kế hoạch triển khai."
+    },
+    {
+      "agent": "Frontend Engineer",
+      "output": "Giao diện và hướng dẫn chạy."
+    },
+    {
+      "agent": "Backend Engineer",
+      "output": "API và logic máy chủ."
+    },
+    {
+      "agent": "QA Lead",
+      "output": "Kế hoạch kiểm thử, lỗi và kết quả kiểm tra."
+    },
+    {
+      "agent": "Marketing Strategist",
+      "output": "Định vị, thông điệp và kế hoạch ra mắt."
+    },
+    {
+      "agent": "Project Manager",
+      "output": "Tổng hợp tiến độ, phụ thuộc, rủi ro và quyết định cần duyệt."
+    }
+  ],
+  "approval_gates": [
+    "Duyệt PRD trước khi code",
+    "Duyệt thay đổi dữ liệu/chi phí/xuất bản",
+    "QA sign-off trước phát hành"
+  ]
+}

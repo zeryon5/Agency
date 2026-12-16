@@ -1,0 +1,21 @@
+{
+  "name": "psa-agency-agents",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "PSA Agency Agents - modular multi-agent AI company starter",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "agents": "node src/cli.js agents",
+    "departments": "node src/cli.js departments",
+    "doctor": "node src/cli.js doctor"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^4.80.0"
+  }
+}
