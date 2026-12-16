@@ -21,7 +21,7 @@ const agentIndex=JSON.parse(await fs.readFile('agents.json','utf8'));
 const agentProfiles=new Map(agentIndex.map(agent=>[agent.id,agent]));
 const client=process.env.OPENAI_API_KEY?new OpenAI({apiKey:process.env.OPENAI_API_KEY,...(process.env.OPENAI_BASE_URL?{baseURL:process.env.OPENAI_BASE_URL}:{})}):null;
 app.post('/api/login',async(req,res)=>{if(!ADMIN_PASSWORD)return res.status(503).json({error:'Máy chủ chưa cấu hình ADMIN_PASSWORD'});if(req.body?.password!==ADMIN_PASSWORD)return res.status(401).json({error:'Sai mật khẩu'});const t=crypto.randomBytes(32).toString('hex');tokens.add(t);res.json({token:t})});
-app.use('/api',(req,res,next)=>{if(req.path==='/login')return next();let t=(req.headers.authorization||'').replace(/^Bearer\\s+/i,'');if(!t||!tokens.has(t))return res.status(401).json({error:'Unauthorized'});next()});
+app.use('/api',(req,res,next)=>{if(req.path==='/login')return next();let t=(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!t||!tokens.has(t))return res.status(401).json({error:'Unauthorized'});next()});
 app.get('/api/me',(req,res)=>res.json({ok:true}));
 app.get('/api/agents',(req,res)=>res.json({agents:agentIndex}));
 app.get('/api/stats',async(req,res)=>{let d=await readDB(),all=d.tasks.flatMap(t=>t.children);res.json({running:all.filter(x=>x.status==='running').length,queued:all.filter(x=>x.status==='queued').length,done:all.filter(x=>x.status==='completed').length,recent:all.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).slice(0,8).map(c=>({...c,title:d.tasks.find(t=>t.id===c.taskId)?.title||'Nhiệm vụ'}))})});
