@@ -2,19 +2,15 @@ services:
   - type: web
     name: psa-agency-agents
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /healthz
-    disk:
-      name: psa-agency-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 20
       - key: DATA_DIR
-        value: /opt/render/project/src/data
+        value: /tmp/psa-agency-data
       - key: ADMIN_PASSWORD
         generateValue: true
       - key: OPENAI_API_KEY
@@ -22,4 +18,4 @@ services:
       - key: OPENAI_MODEL
         value: gpt-4.1-mini
       - key: MAX_CONCURRENCY
-        value: 6
+        value: 3
