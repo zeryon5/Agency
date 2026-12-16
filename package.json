@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node server/index.js",
+    "start": "node index.js"
     "agents": "node src/cli.js agents",
     "departments": "node src/cli.js departments",
     "doctor": "node src/cli.js doctor"
